@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+---
+{% set detailRelated = collections.posts %}
+{% set detailContent = content | injectInlineAds(site, env) %}
+
+<article class="writing-note">
+  <header class="writing-header">
+    <div class="writing-kicker">{{ category or 'notes' }}</div>
+    <h1 class="writing-title">{{ title }}</h1>
+    {% if excerpt %}<p class="writing-description">{{ excerpt }}</p>{% endif %}
+    <div class="writing-meta">
+      <span class="writing-date">{{ date | readableDate }}</span>
+      <span class="writing-author">by {{ site.author }}</span>
+    </div>
+  </header>
+
+  <div class="writing-content prose">
+    {{ detailContent | safe }}
+  </div>
+</article>
+
+{% set related = detailRelated | relatedPosts(page.url, 4) %}
+<section class="related-posts writing-related-posts">
+  <div class="section-header">
+    <h2>Read Next</h2>
+  </div>
+  {% if related.length > 0 %}
+  <ol class="writing-related-list">
+    {% for post in related %}
+      <li>
+        <a class="writing-related-link" href="{{ post.url | url }}">
+          <span class="writing-related-body">
+            <span class="writing-related-title">{{ post.data.title }}</span>
+            <span class="writing-related-meta">{{ post.data.category | default('notes') }} · {{ post.date | readableDate }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="muted">Add more posts to show related reading.</p>
+  {% endif %}
+</section>

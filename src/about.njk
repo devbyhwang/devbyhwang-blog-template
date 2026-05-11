@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: About
+description: "About this site"
+permalink: /about/
+---
+<article class="about-page">
+  <header class="page-header">
+    <h1>About</h1>
+  </header>
+
+  <section class="about-content about-profile">
+    <p>Use this page to introduce yourself, your work, and what readers can expect from the blog.</p>
+    <ul>
+      <li><a href="{{ '/blog/' | url }}">Read the archive</a></li>
+      {% if site.features.playground %}<li><a href="{{ '/playground/' | url }}">Visit the playground</a></li>{% endif %}
+    </ul>
+    <div class="about-contact-block">
+      {% if site.email %}<div class="about-contact-email-row"><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>{% endif %}
+      <div class="profile-links about-contact-social-row">
+        {% if site.socials.github %}<a href="{{ site.socials.github }}">GitHub</a>{% endif %}
+        {% if site.socials.website %}<a href="{{ site.socials.website }}">Website</a>{% endif %}
+        {% if site.socials.youtube %}<a href="{{ site.socials.youtube }}">YouTube</a>{% endif %}
+        {% if site.socials.x %}<a href="{{ site.socials.x }}">X</a>{% endif %}
+      </div>
+    </div>
+  </section>
+</article>

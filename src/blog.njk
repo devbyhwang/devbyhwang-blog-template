@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+title: Blog
+description: "Post archive"
+permalink: /blog/
+---
+{% set posts = collections.posts %}
+<section class="page-hero">
+  <h1>Blog</h1>
+</section>
+
+<section class="layout-two archive">
+  <div class="feed">
+    {% include "partials/post-feed-cards.njk" %}
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-categories">
+      <div class="sidebar-title">Categories</div>
+      <ul class="category-tree">
+        {% for cat in collections.categoryList %}
+          <li><a href="{{ ('/categories/' + cat.key + '/') | url }}">{{ cat.name }}</a> <span class="count">({{ cat.count }})</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% include "ad-slot.njk" %}
+  </aside>
+</section>

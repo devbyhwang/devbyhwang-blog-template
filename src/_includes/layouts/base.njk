@@ -1,0 +1,99 @@
+{% set newestPost = collections.posts | first %}
+{% set defaultAdSlot = site.googleAds.defaultSlot or "" %}
+{% set isDefaultAdSlotValid = defaultAdSlot and defaultAdSlot != "0000000000" %}
+<!doctype html>
+<html lang="en">
+  <head>
+    {% set pageTitle = title or '' %}
+    {% if pageTitle and site.title %}
+      {% set docTitle = pageTitle + ' · ' + site.title %}
+    {% elif pageTitle %}
+      {% set docTitle = pageTitle %}
+    {% else %}
+      {% set docTitle = site.title %}
+    {% endif %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>{{ docTitle }}</title>
+    <meta name="description" content="{{ excerpt or description or site.description }}" />
+    <link rel="canonical" href="{{ canonicalUrl or (site.url + (page.url | url)) }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icons/favicon-32x32.png' | url }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/icons/favicon-16x16.png' | url }}" />
+    <link rel="shortcut icon" href="{{ '/assets/icons/favicon.png' | url }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icons/apple-touch-icon.png' | url }}" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ '/styles/main.css' | url }}" />
+
+    {% if site.features.ads and site.googleAds.enable and site.googleAds.client and env.isProd and isDefaultAdSlotValid %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.googleAds.client }}" crossorigin="anonymous"></script>
+    {% endif %}
+  </head>
+  <body class="theme-blog">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar-drawer" id="sidebar-drawer">
+      <button class="drawer-close" id="drawer-close" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="drawer-nav">
+        <a href="{{ '/' | url }}">Home</a>
+        <a href="{{ '/about/' | url }}">About</a>
+        <a href="{{ '/blog/' | url }}">Blog</a>
+        {% if site.features.playground %}<a href="{{ '/playground/' | url }}">Playground</a>{% endif %}
+      </nav>
+    </aside>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <a class="brand-home" href="{{ '/' | url }}">
+            <div class="brand-title">{{ site.title }}</div>
+            {% if site.tagline %}<div class="brand-tagline">{{ site.tagline }}</div>{% endif %}
+          </a>
+        </div>
+
+        <nav class="nav">
+          <a href="{{ '/' | url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a>
+          <a href="{{ '/about/' | url }}" {% if page.url == '/about/' %}class="active"{% endif %}>About</a>
+          <a href="{{ '/blog/' | url }}" {% if page.url == '/blog/' or page.url.startsWith('/categories/') %}class="active"{% endif %}>Blog</a>
+          {% if site.features.playground %}<a href="{{ '/playground/' | url }}" {% if page.url.startsWith('/playground/') %}class="active"{% endif %}>Playground</a>{% endif %}
+        </nav>
+
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar-drawer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-wrap">
+      <main class="site-main">{{ content | safe }}</main>
+
+      <footer class="footer footer-minimal">
+        <div class="footer-meta">
+          <span>© {{ site.author }}{% if newestPost %} {{ newestPost.date | readableDate('yyyy') }}{% endif %}</span>
+          <span>Built with Eleventy</span>
+        </div>
+      </footer>
+    </div>
+
+    {% if site.features.ads and site.googleAds.enable and site.googleAds.client and env.isProd and isDefaultAdSlotValid %}
+      <script src="{{ '/assets/ads-init.js' | url }}" defer></script>
+    {% endif %}
+    <script src="{{ '/assets/base-ui.js' | url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.categoryList
+  size: 1
+  alias: category
+permalink: "/categories/{{ category.key }}/"
+eleventyComputed:
+  title: "{{ category.name }}"
+  description: "Posts in {{ category.name }}"
+---
+{% set posts = collections.posts | postsByCategory(category) %}
+
+<section class="page-hero">
+  <h1>{{ category.name }}</h1>
+</section>
+
+<section class="layout-two archive">
+  <div class="feed">
+    {% set emptyMessage = "No posts in this category yet." %}
+    {% include "partials/post-feed-cards.njk" %}
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-categories">
+      <div class="sidebar-title">Categories</div>
+      <ul class="category-tree">
+        {% for cat in collections.categoryList %}
+          <li{% if cat.key == category.key %} class="active"{% endif %}><a href="{{ ('/categories/' + cat.key + '/') | url }}">{{ cat.name }}</a> <span class="count">({{ cat.count }})</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</section>

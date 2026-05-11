@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example Demo | Blog Starter</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f172a;
+        --card: #172033;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: radial-gradient(circle at 30% 20%, #334155, var(--bg) 42rem);
+        color: var(--text);
+      }
+      main {
+        width: min(720px, calc(100% - 32px));
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 28px;
+        background: color-mix(in srgb, var(--card) 82%, transparent);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      }
+      p { color: var(--muted); line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <main data-playground-safe-root>
+      <h1>Example Demo</h1>
+      <p>This placeholder shows where a standalone experiment can live. Replace it or remove Playground entirely in `src/_data/site.js`.</p>
+    </main>
+    <script src="../../assets/playground-bottom-ad.js" defer></script>
+  </body>
+</html>

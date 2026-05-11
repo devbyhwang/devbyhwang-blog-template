@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: Playground
+description: "Optional demos and experiments"
+permalink: /playground/
+---
+{% set playgroundItems = studio.demos or [] %}
+
+<div data-playground-page hidden></div>
+
+<section class="page-hero">
+  <h1>Playground</h1>
+</section>
+
+<section class="playground-page">
+  <div class="playground-grid">
+    {% for item in playgroundItems %}
+      {% set launch = item.links | first %}
+      <article class="playground-card">
+        {% if item.preview %}
+        <div class="card-preview"><img src="{{ item.preview | url }}" alt="{{ item.title }} preview" loading="lazy" /></div>
+        {% endif %}
+        <div class="project-meta">
+          {% if item.status %}<span class="badge">{{ item.status }}</span>{% endif %}
+          {% if item.role %}<span class="pill">{{ item.role }}</span>{% endif %}
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p class="muted">{{ item.blurb }}</p>
+        {% if launch %}<div class="inline-links"><a href="{{ launch.href | url }}">{{ launch.label }} →</a></div>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<script src="{{ '/assets/playground-bottom-ad.js' | url }}" defer></script>

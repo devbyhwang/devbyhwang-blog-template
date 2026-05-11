@@ -1,0 +1,15 @@
+{
+  "name": "devbyhwang-blog-template",
+  "version": "0.1.0",
+  "private": false,
+  "description": "A fork-ready Eleventy blog template with posts, categories, a playground, ad placeholders, and GitHub Pages deployment.",
+  "scripts": {
+    "dev": "eleventy --serve --watch",
+    "build": "npm run clean && ELEVENTY_ENV=production eleventy",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.5",
+    "luxon": "^3.4.4"
+  }
+}

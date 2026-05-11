@@ -1,0 +1,24 @@
+{% set feedPosts = posts or [] %}
+{% if limit %}
+  {% set feedPosts = feedPosts | head(limit) %}
+{% endif %}
+{% set shouldShowExcerpt = showExcerpt !== false %}
+
+<div class="post-list archive-list writing-feed-list">
+  {% if feedPosts.length > 0 %}
+    {% for post in feedPosts %}
+    <a class="post-item compact writing-feed-item" href="{{ post.url | url }}">
+      <div class="post-item-top">
+        <span class="badge">{{ post.data.category | default('notes') }}</span>
+        <span class="post-meta">{{ post.date | readableDate }}</span>
+      </div>
+      <div class="post-item-title">{{ post.data.title }}</div>
+      {% if shouldShowExcerpt and post.data.excerpt %}
+      <div class="post-item-excerpt muted">{{ post.data.excerpt }}</div>
+      {% endif %}
+    </a>
+    {% endfor %}
+  {% else %}
+  <p class="muted">{{ emptyMessage or 'No posts yet.' }}</p>
+  {% endif %}
+</div>

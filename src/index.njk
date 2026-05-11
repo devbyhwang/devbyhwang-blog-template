@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+title: Home
+description: "A clean starting page for your blog."
+---
+{% set posts = collections.posts %}
+{% set playgroundItems = studio.demos or [] %}
+
+<section class="page-hero">
+  <p class="eyebrow">Personal blog template</p>
+  <h1>{{ site.title }}</h1>
+  <p class="hero-copy">{{ site.description }}</p>
+</section>
+
+<section class="layout-two" id="latest">
+  <div class="feed">
+    {% if site.features.playground and playgroundItems.length > 0 %}
+    <div class="playground-section playground-section-home">
+      <div class="playground-grid home-playground-grid">
+        {% for item in playgroundItems | head(2) %}
+          {% set launch = item.links | first %}
+          <article class="playground-card">
+            <div class="project-meta">
+              {% if item.status %}<span class="badge">{{ item.status }}</span>{% endif %}
+              {% if item.role %}<span class="pill">{{ item.role }}</span>{% endif %}
+            </div>
+            <h3>{{ item.title }}</h3>
+            <p class="muted">{{ item.blurb }}</p>
+            {% if launch %}<div class="inline-links"><a href="{{ launch.href | url }}">{{ launch.label }} →</a></div>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="section-header">
+      <h2>Latest Posts</h2>
+    </div>
+    {% set limit = 8 %}
+    {% include "partials/post-feed-cards.njk" %}
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-categories">
+      <div class="sidebar-title">Categories</div>
+      <ul class="category-tree">
+        <li><a href="{{ '/blog/' | url }}">All posts</a> <span class="count">({{ collections.posts | length }})</span></li>
+        {% for cat in collections.categoryList %}
+          <li class="sub"><a href="{{ ('/categories/' + cat.key + '/') | url }}">{{ cat.name }}</a> <span class="count">({{ cat.count }})</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</section>
